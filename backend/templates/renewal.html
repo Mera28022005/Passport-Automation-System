@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Passport Renewal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+    h2 {
+      color: #333;
+    }
+    p {
+      font-size: 18px;
+    }
+    .success {
+      color: green;
+      font-size: 18px;
+    }
+    button {
+      padding: 8px 16px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Renewal Passport for John Doe</h2>
+
+  <p class="success">Your passport has been renewed successfully.</p>
+
+  <form method="POST" action="/renewal_passport">
+    <input type="hidden" name="user_id" value="12345" />
+    <p>Are you sure you want to renew your passport?</p>
+    <button type="submit">Renew Now</button>
+  </form>
+
+</body>
+</html>

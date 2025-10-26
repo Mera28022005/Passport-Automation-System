@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel - Passport System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #eef2f7;
+            padding: 50px;
+            text-align: center;
+        }
+        table {
+            margin: auto;
+            width: 90%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 0 10px #ccc;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color: #004080;
+            color: white;
+        }
+        button {
+            padding: 5px 10px;
+            background-color: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+        h2 {
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>🛡️ Admin Panel - Approve or Reject Applications</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Applicant Name</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- Sample row -->
+        <tr>
+            <td>1</td>
+            <td>John Doe</td>
+            <td>john@example.com</td>
+            <td>Pending</td>
+            <td>
+                <button onclick="alert('Approved')">Approve</button>
+                <button onclick="alert('Rejected')">Reject</button>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

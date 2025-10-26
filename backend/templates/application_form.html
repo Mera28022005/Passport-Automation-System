@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Passport Application</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 40px;
+        }
+        .container {
+            background: #fff;
+            padding: 20px 30px;
+            max-width: 700px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            display: flex;
+            align-items: center;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+        h2::before {
+            content: "🧾";
+            margin-right: 10px;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        .inline {
+            display: flex;
+            gap: 20px;
+        }
+        .inline div {
+            flex: 1;
+        }
+        .buttons {
+            text-align: center;
+            margin-top: 25px;
+        }
+        .buttons button {
+            padding: 10px 20px;
+            margin: 0 10px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .print { background-color: #6c63ff; }
+        .submit { background-color: #28a745; }
+        .back { background-color: #007bff; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Online Passport Application Form</h2>
+        <form method="POST" action="/submit_application">
+            <label>Application ID</label>
+            <input type="text" name="application_id" required>
+
+            <div class="inline">
+                <div>
+                    <label>Passport Office</label>
+                    <input type="text" name="passport_office" required>
+                </div>
+                <div>
+                    <label>District</label>
+                    <input type="text" name="district" required>
+                </div>
+            </div>
+
+            <label>Full Name</label>
+            <input type="text" name="full_name" required>
+
+            <label>Sex</label>
+            <select name="sex" required>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>Permanent Address</label>
+            <input type="text" name="address" required>
+
+            <label>Date of Birth</label>
+            <input type="date" name="dob" required>
+
+            <label>Mobile Number</label>
+            <input type="text" name="mobile" required>
+
+            <label>Marital Status</label>
+            <select name="marital_status" required>
+                <option value="Single">Single</option>
+                <option value="Married">Married</option>
+            </select>
+
+            <label>Father's Name</label>
+            <input type="text" name="father_name" required>
+
+            <label>Mother's Name</label>
+            <input type="text" name="mother_name" required>
+
+            <div class="buttons">
+                <button type="button" class="print" onclick="window.print()">Print</button>
+                <button type="submit" class="submit">Submit</button>
+                <button type="button" class="back" onclick="window.history.back()">Back</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

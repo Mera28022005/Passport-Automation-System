@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f8ff;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .flash-message {
+            background-color: #e6ffe6;
+            padding: 15px;
+            border: 1px solid #b2d8b2;
+            color: green;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        h2 {
+            color: #004080;
+        }
+        p {
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-message">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <!-- Welcome Section -->
+        <h2>Welcome, {{ user.name }}!</h2>
+        <p>This is your dashboard. You are now logged in.</p>
+
+        <!-- You can add more dashboard content here -->
+    </div>
+</body>
+</html>

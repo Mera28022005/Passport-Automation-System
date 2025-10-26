@@ -1,0 +1,30 @@
+<h2>Admin Panel</h2>
+<table border="1" cellpadding="10">
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Status</th>
+    <th>Update Status</th>
+  </tr>
+  {% for user in users %}
+  <tr>
+    <td>{{ user[0] }}</td>
+    <td>{{ user[1] }}</td>
+    <td>{{ user[2] }}</td>
+    <td>{{ user[3] }}</td>
+    <td>
+      <form action="/update_status" method="POST">
+        <input type="hidden" name="user_id" value="{{ user[0] }}">
+        <select name="status">
+          <option value="Pending" {% if user[3] == 'Pending' %}selected{% endif %}>Pending</option>
+          <option value="Approved" {% if user[3] == 'Approved' %}selected{% endif %}>Approved</option>
+          <option value="Rejected" {% if user[3] == 'Rejected' %}selected{% endif %}>Rejected</option>
+          <option value="Renewed" {% if user[3] == 'Renewed' %}selected{% endif %}>Renewed</option>
+        </select>
+        <button type="submit">Update</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
